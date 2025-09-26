@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Consumable Stores Ledger</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="brand">KAG- Consumable Ledger</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/add">Add Entry</a>
+            <a href="/audit">Audit Logs</a>
+        </div>
+    </nav>
+    <main class="container">
+        <header>
+            <h1>Consumable Stores Ledger</h1>
+            <p class="lead">Organized by month &amp; year. Click print to download a PDF for any record or export full month reports.</p>
+        </header>
+        {% for month, records_in_month in grouped_records.items() %}
+        <section class="month-section">
+            <div class="month-header">
+                <h2>{{ month }} Records</h2>
+                <div class="month-actions">
+                    <a class="btn" href="/export/month/{{ month }}/pdf">Export PDF</a>
+                    <a class="btn" href="/export/month/{{ month }}/excel">Export Excel</a>
+                </div>
+            </div>
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th>Date</th><th>Item</th><th>Description</th>
+                        <th>Bought</th><th>Issued</th><th>Balance</th>
+                        <th>Amount</th><th>Voucher</th><th>Purpose</th>
+                        <th>Issuer</th><th>Receiver</th><th>Remarks</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for r in records_in_month %}
+                    <tr>
+                        <td>{{ r.date_of_issue }}</td>
+                        <td>{{ r.item_name }}</td>
+                        <td>{{ r.item_description }}</td>
+                        <td>{{ r.quantity_bought }}</td>
+                        <td>{{ r.quantity_issued }}</td>
+                        <td>{{ r.balance }}</td>
+                        <td>{{ "%.2f"|format(r.amount) }}</td>
+                        <td>{{ r.voucher_no }}</td>
+                        <td>{{ r.purpose }}</td>
+                        <td>{{ r.sign_of_issuer }}</td>
+                        <td>{{ r.sign_of_receiver }}</td>
+                        <td>{{ r.remarks }}</td>
+                        <td class="actions">
+                            <a class="btn small" href="/print/{{ r.id }}" target="_blank">Print</a>
+                            <a class="btn small secondary" href="/edit/{{ r.id }}">Edit</a>
+                            <form method="POST" action="/delete/{{ r.id }}" onsubmit="return confirm('Delete this record?');" style="display:inline">
+                                <button class="btn small danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        {% endfor %}
+    </main>
+    <footer class="footer">© KE599
+        Designed by NEXTEDGE DIGITAL AGENCY</footer>
+</body>
+</html>

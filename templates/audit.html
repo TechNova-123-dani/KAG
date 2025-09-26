@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Audit Logs</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="brand">KE599 KAG- Consumable Ledger</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/add">Add Entry</a>
+            <a href="/audit">Audit Logs</a>
+        </div>
+    </nav>
+    <main class="container">
+        <header>
+            <h1>Audit Logs</h1>
+            <div class="month-actions">
+                <a class="btn" href="/audit/export/pdf">Export PDF</a>
+                <a class="btn" href="/audit/export/excel">Export Excel</a>
+            </div>
+        </header>
+        <section class="month-section">
+            <table class="ledger-table">
+                <thead>
+                    <tr><th>Timestamp</th><th>Record ID</th><th>Action</th><th>User</th><th>Details</th></tr>
+                </thead>
+                <tbody>
+                    {% for l in logs %}
+                    <tr>
+                        <td>{{ l.timestamp }}</td>
+                        <td>{{ l.record_id }}</td>
+                        <td>{{ l.action }}</td>
+                        <td>{{ l.user }}</td>
+                        <td>{{ l.details }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer class="footer">© KAG
+        Designed by NEXTEDGE DIGITAL AGENCY</footer>
+</body>
+</html>

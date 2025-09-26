@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Add Ledger Entry</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="brand">KAG-599 - Consumable Ledger</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/add">Add Entry</a>
+            <a href="/audit">Audit Logs</a>
+        </div>
+    </nav>
+    <main class="container">
+        <h1>Add Ledger Entry</h1>
+        <form method="POST" class="form-grid">
+            <label>Date</label><input type="date" name="date_of_issue" required>
+            <label>Item Name</label><input type="text" name="item_name" value="Cooking oil" required>
+            <label>Description</label><input type="text" name="item_description">
+            <label>Quantity Bought</label><input type="number" name="quantity_bought" min="0" value="0">
+            <label>Quantity Issued</label><input type="number" name="quantity_issued" min="0" value="0">
+            <label>Amount (KES)</label><input type="number" step="0.01" name="amount" value="0">
+            <label>Voucher No</label><input type="text" name="voucher_no">
+            <label>Purpose</label>
+            <select name="purpose">
+                <option value="Office">Office</option>
+                <option value="Program">Program</option>
+                <option value="Other">Other</option>
+            </select>
+            <label>Issuer</label><input type="text" name="sign_of_issuer">
+            <label>Receiver</label><input type="text" name="sign_of_receiver">
+            <label>Remarks</label><input type="text" name="remarks">
+            <div></div>
+            <div class="form-actions">
+                <a class="btn secondary" href="/">Cancel</a>
+                <button class="btn" type="submit">Save Entry</button>
+            </div>
+        </form>
+    </main>
+    <footer class="footer">© KAG SYSTEM
+        Designed by NEXTEDGE DIGITAL AGENCY
+    </footer>
+</body>
+</html>

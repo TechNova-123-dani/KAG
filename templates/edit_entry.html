@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Edit Entry</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="brand">KAG - Consumable Ledger</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/add">Add Entry</a>
+            <a href="/audit">Audit Logs</a>
+        </div>
+    </nav>
+    <main class="container">
+        <h1>Edit Entry #{{ r.id }}</h1>
+        <form method="POST" class="form-grid">
+            <label>Date</label><input type="date" name="date_of_issue" value="{{ r.date_of_issue }}" required>
+            <label>Item Name</label><input type="text" name="item_name" value="{{ r.item_name }}" required>
+            <label>Description</label><input type="text" name="item_description" value="{{ r.item_description }}">
+            <label>Quantity Bought</label><input type="number" name="quantity_bought" min="0" value="{{ r.quantity_bought }}">
+            <label>Quantity Issued</label><input type="number" name="quantity_issued" min="0" value="{{ r.quantity_issued }}">
+            <label>Amount (KES)</label><input type="number" step="0.01" name="amount" value="{{ r.amount }}">
+            <label>Voucher No</label><input type="text" name="voucher_no" value="{{ r.voucher_no }}">
+            <label>Purpose</label>
+            <select name="purpose">
+                <option value="Office" {% if r.purpose=='Office' %}selected{% endif %}>Office</option>
+                <option value="Program" {% if r.purpose=='Program' %}selected{% endif %}>Program</option>
+                <option value="Charity" {% if r.purpose=='Charity' %}selected{% endif %}>Charity</option>
+                <option value="Other" {% if r.purpose=='Other' %}selected{% endif %}>Other</option>
+            </select>
+            <label>Issuer</label><input type="text" name="sign_of_issuer" value="{{ r.sign_of_issuer }}">
+            <label>Receiver</label><input type="text" name="sign_of_receiver" value="{{ r.sign_of_receiver }}">
+            <label>Remarks</label><input type="text" name="remarks" value="{{ r.remarks }}">
+            <div></div>
+            <div class="form-actions">
+                <a class="btn secondary" href="/">Cancel</a>
+                <button class="btn" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </main>
+    <footer class="footer">© KE599
+        Designed by NEXTEDGE DIGITAL AGENCY</footer>
+</body>
+</html>
